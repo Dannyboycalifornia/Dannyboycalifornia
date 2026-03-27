@@ -1,0 +1,63 @@
+{
+  "_meta": {
+    "description": "iPhone Shortcut definition for Instagram Video Downloader. Import via the companion URL or recreate manually using the steps below.",
+    "version": "1.0.0"
+  },
+  "name": "Download Instagram Video",
+  "icon": {
+    "color": "Purple",
+    "glyph": "Video"
+  },
+  "input": "Share Sheet (URLs) or Clipboard",
+  "actions": [
+    {
+      "step": 1,
+      "action": "Get Clipboard / Shortcut Input",
+      "note": "Receives the Instagram URL from Share Sheet or clipboard"
+    },
+    {
+      "step": 2,
+      "action": "If input is empty → Ask for Input",
+      "prompt": "Paste Instagram video URL:",
+      "input_type": "URL"
+    },
+    {
+      "step": 3,
+      "action": "URL Encode the input",
+      "variable": "encoded_url"
+    },
+    {
+      "step": 4,
+      "action": "Get Contents of URL",
+      "method": "GET",
+      "url": "https://YOUR_SERVER/extract?url={encoded_url}",
+      "headers": {
+        "Accept": "application/json"
+      }
+    },
+    {
+      "step": 5,
+      "action": "Get Dictionary Value",
+      "key": "video_url",
+      "variable": "cdn_url"
+    },
+    {
+      "step": 6,
+      "action": "Get Contents of URL",
+      "method": "GET",
+      "url": "{cdn_url}",
+      "note": "Downloads the actual video file from Instagram CDN"
+    },
+    {
+      "step": 7,
+      "action": "Save to Photo Album",
+      "album": "Recents"
+    },
+    {
+      "step": 8,
+      "action": "Show Notification",
+      "title": "Video Saved!",
+      "body": "Instagram video downloaded to your Camera Roll."
+    }
+  ]
+}
