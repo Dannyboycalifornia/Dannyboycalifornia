@@ -133,6 +133,10 @@ That's all 7 actions. Tap **Done** in the top-right.
 | Video won't download | Instagram may have changed something — try updating yt-dlp: run `pip install --upgrade yt-dlp` on your computer |
 | Shortcut doesn't appear in Share Sheet | Go back to Part 4 and make sure "Show in Share Sheet" is turned on |
 
+## Also in this repo
+
+- **[Connect Claude Code to DaVinci Resolve](docs/davinci-resolve-mcp.md)** — set up an MCP server so Claude Code can control DaVinci Resolve (timelines, media, renders, color, Fusion). Runs locally on the machine where Resolve is installed. Config lives in [`.mcp.json`](.mcp.json).
+
 ## License
 
 MIT — do whatever you want with it.
