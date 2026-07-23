@@ -1,0 +1,64 @@
+{
+  "_meta": {
+    "description": "iPad/iPhone Shortcut that triggers DaVinci Resolve actions on a desktop Mac/PC running the resolve-bridge server. Recreate manually using the steps below, or adapt to your own actions.",
+    "version": "1.0.0"
+  },
+  "name": "Resolve Remote",
+  "icon": {
+    "color": "Blue",
+    "glyph": "Film"
+  },
+  "input": "None (menu-driven)",
+  "config_note": "Replace YOUR_DESKTOP and YOUR_TOKEN below. YOUR_DESKTOP is the address of the machine running Resolve + the bridge (a local IP like 192.168.1.50:8765, or a tunnel URL).",
+  "actions": [
+    {
+      "step": 1,
+      "action": "Choose from Menu",
+      "prompt": "What should Resolve do?",
+      "options": ["New Timeline", "Start Render", "Show Project Info"]
+    },
+    {
+      "step": 2,
+      "action": "New Timeline branch: Ask for Input",
+      "prompt": "Timeline name:",
+      "input_type": "Text",
+      "variable": "tl_name"
+    },
+    {
+      "step": 3,
+      "action": "New Timeline branch: Get Contents of URL",
+      "method": "POST",
+      "url": "http://YOUR_DESKTOP/timeline",
+      "headers": {
+        "Content-Type": "application/json",
+        "X-Auth-Token": "YOUR_TOKEN"
+      },
+      "request_body_json": { "name": "{tl_name}" }
+    },
+    {
+      "step": 4,
+      "action": "Start Render branch: Get Contents of URL",
+      "method": "POST",
+      "url": "http://YOUR_DESKTOP/render",
+      "headers": {
+        "Content-Type": "application/json",
+        "X-Auth-Token": "YOUR_TOKEN"
+      },
+      "request_body_json": {}
+    },
+    {
+      "step": 5,
+      "action": "Show Project Info branch: Get Contents of URL",
+      "method": "GET",
+      "url": "http://YOUR_DESKTOP/project",
+      "headers": {
+        "X-Auth-Token": "YOUR_TOKEN"
+      }
+    },
+    {
+      "step": 6,
+      "action": "Show Result",
+      "note": "Displays the JSON response from the bridge so you can confirm it worked."
+    }
+  ]
+}

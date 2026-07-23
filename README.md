@@ -136,6 +136,7 @@ That's all 7 actions. Tap **Done** in the top-right.
 ## Also in this repo
 
 - **[Connect Claude Code to DaVinci Resolve](docs/davinci-resolve-mcp.md)** — set up an MCP server so Claude Code can control DaVinci Resolve (timelines, media, renders, color, Fusion). Runs locally on the machine where Resolve is installed. Config lives in [`.mcp.json`](.mcp.json).
+- **[Control DaVinci Resolve from your iPad](resolve-bridge/README.md)** — the iPad Resolve app has no automation API, so this bridge server runs next to Resolve Studio on a Mac/PC and lets an iPad Shortcut trigger Resolve actions over the network. Same Shortcut+API pattern as above.
 
 ## License
 
